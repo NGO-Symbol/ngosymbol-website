@@ -127,12 +127,14 @@ rm docs_deploy_key docs_deploy_key.pub
 **2. DNS.** In Cloudflare: `CNAME` `documentsart` → `ngo-symbol.github.io`, **DNS only** (grey cloud). Not a wildcard.
 
 **3. Publish.** Run the Deploy workflow once. In `NGO-Symbol/documentsart` → Settings → Pages: branch `gh-pages`, root;
-custom domain `documentsart.symbol.ngo`; tick «Enforce HTTPS» when the certificate is ready (up to an hour).
+custom domain `documentsart.symbol.ngo`; tick «Enforce HTTPS» when the certificate is ready (up to an hour). If no
+certificate appears after an hour although DNS resolves, remove the custom domain and set it again: that restarts the
+request (this is what worked on 2026-12-16).
 
 **4. Check** `https://documentsart.symbol.ngo/`, `/sitemap.xml`, `/robots.txt` and an artist page. The page source shows
 `<link rel="canonical" href="https://documentsart.symbol.ngo/…">`. Until step 5 the old address keeps working as before.
 
-**5. Switch symbol.ngo over:**
+**5. Switch symbol.ngo over** (done 2026-12-16):
 
 ```bash
 gh variable set DOCS_LIVE -R NGO-Symbol/ngosymbol-website -b true
